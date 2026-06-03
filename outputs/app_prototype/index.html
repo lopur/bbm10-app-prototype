@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BBM10 婴儿看护器 APP 交互原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="prototype">
+      <section class="phone" aria-label="BBM10 APP prototype">
+        <div class="status-bar">
+          <span>21:38</span>
+          <span>4G · 82%</span>
+        </div>
+
+        <section class="screen active" data-screen="watch">
+          <header class="app-header">
+            <div>
+              <p class="eyebrow">儿童房</p>
+              <h1>BBM10 看护器</h1>
+            </div>
+            <button class="icon-button" data-open="addDevice" aria-label="添加设备">
+              <span>＋</span>
+            </button>
+          </header>
+
+          <section class="video-card">
+            <div class="video-top">
+              <span class="pill live-dot">LIVE</span>
+              <span class="pill">2K</span>
+              <span class="pill">夜视 自动</span>
+            </div>
+            <div class="nursery-scene" id="videoScene">
+              <div class="wall-shelf"></div>
+              <div class="crib">
+                <div class="rail"></div>
+                <div class="mattress"></div>
+                <div class="baby-head"></div>
+                <div class="baby-body"></div>
+              </div>
+              <div class="temperature-badge">26.8°C</div>
+              <div class="privacy-overlay hidden" id="privacyOverlay">
+                <strong>隐私模式已开启</strong>
+                <span>APP 视频流已关闭，5 寸屏不受影响</span>
+              </div>
+            </div>
+            <div class="video-actions">
+              <button class="tool-button" data-toast="截图已保存到手机相册">截屏</button>
+              <button class="tool-button" data-toggle-record>录屏</button>
+              <button class="tool-button primary" data-open="talkPanel">对讲</button>
+              <button class="tool-button" data-open="lullabyPanel">摇篮曲</button>
+            </div>
+          </section>
+
+          <section class="quick-grid">
+            <button class="quick-card" data-open="qualityPanel">
+              <span class="quick-title">画面</span>
+              <span>清晰度 · 翻转 · 夜视</span>
+            </button>
+            <button class="quick-card" data-open="ptzPanel">
+              <span class="quick-title">云台</span>
+              <span>方向控制 · 校准</span>
+            </button>
+            <button class="quick-card" data-open="alarmPanel">
+              <span class="quick-title">看护检测</span>
+              <span>移动 · VOX · 温度</span>
+            </button>
+            <button class="quick-card" data-toggle-privacy>
+              <span class="quick-title">隐私</span>
+              <span id="privacyText">未开启</span>
+            </button>
+          </section>
+
+          <section class="summary-list">
+            <div class="summary-row">
+              <span>室温</span>
+              <strong>26.8°C</strong>
+            </div>
+            <div class="summary-row">
+              <span>VOX 检测</span>
+              <strong>开启 · 2 档</strong>
+            </div>
+            <div class="summary-row warning">
+              <span>AI 看护</span>
+              <strong>趴睡 / 遮挡 / 吐奶</strong>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="alerts">
+          <header class="app-header compact">
+            <div>
+              <p class="eyebrow">今日</p>
+              <h1>告警通知</h1>
+            </div>
+            <button class="text-button" data-toast="已全部标记为已读">全部已读</button>
+          </header>
+
+          <section class="alert-filter">
+            <button class="chip active">全部</button>
+            <button class="chip">哭声</button>
+            <button class="chip">移动</button>
+            <button class="chip">温度</button>
+          </section>
+
+          <section class="event-list">
+            <article class="event-card urgent">
+              <div>
+                <p class="event-title">检测到哭声</p>
+                <p>21:34 · 儿童房 · VOX 灵敏度 2 档</p>
+              </div>
+              <button class="small-button" data-nav="watch">查看</button>
+            </article>
+            <article class="event-card">
+              <div>
+                <p class="event-title">疑似面部遮挡</p>
+                <p>20:47 · AI 检测 · 已生成事件录像</p>
+              </div>
+              <button class="small-button" data-nav="playback">回放</button>
+            </article>
+            <article class="event-card">
+              <div>
+                <p class="event-title">温度偏高</p>
+                <p>18:12 · 31.6°C · 上限 30°C</p>
+              </div>
+              <button class="small-button" data-open="alarmPanel">设置</button>
+            </article>
+            <article class="event-card">
+              <div>
+                <p class="event-title">电子围栏触发</p>
+                <p>16:28 · 宝宝活动区域越界</p>
+              </div>
+              <button class="small-button" data-nav="playback">回放</button>
+            </article>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="playback">
+          <header class="app-header compact">
+            <div>
+              <p class="eyebrow">存储</p>
+              <h1>录像回放</h1>
+            </div>
+            <button class="text-button" data-open="storagePanel">管理</button>
+          </header>
+
+          <section class="storage-status">
+            <div>
+              <span>SD 卡</span>
+              <strong>58.4GB / 128GB</strong>
+            </div>
+            <div>
+              <span>云存储</span>
+              <strong>事件云存 · 已开启</strong>
+            </div>
+          </section>
+
+          <section class="timeline">
+            <div class="date-tabs">
+              <button class="chip">周一</button>
+              <button class="chip active">今天</button>
+              <button class="chip">明天</button>
+            </div>
+            <div class="time-ruler">
+              <span>00:00</span>
+              <span>06:00</span>
+              <span>12:00</span>
+              <span>18:00</span>
+              <span>24:00</span>
+            </div>
+            <div class="record-bar">
+              <i style="left: 12%; width: 18%"></i>
+              <i style="left: 43%; width: 9%"></i>
+              <i class="hot" style="left: 75%; width: 8%"></i>
+              <i style="left: 86%; width: 10%"></i>
+            </div>
+          </section>
+
+          <section class="clip-list">
+            <article class="clip-card">
+              <span class="clip-thumb"></span>
+              <div>
+                <p class="event-title">21:34 哭声事件</p>
+                <p>00:42 · 云存 + SD 卡</p>
+              </div>
+            </article>
+            <article class="clip-card">
+              <span class="clip-thumb ai"></span>
+              <div>
+                <p class="event-title">20:47 AI 检测</p>
+                <p>01:08 · 疑似面部遮挡</p>
+              </div>
+            </article>
+            <article class="clip-card">
+              <span class="clip-thumb move"></span>
+              <div>
+                <p class="event-title">16:28 活动越界</p>
+                <p>00:35 · 电子围栏</p>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="settings">
+          <header class="app-header compact">
+            <div>
+              <p class="eyebrow">设备</p>
+              <h1>设置</h1>
+            </div>
+            <button class="text-button" data-open="deviceInfo">详情</button>
+          </header>
+
+          <section class="setting-group">
+            <button class="setting-row" data-open="addDevice">
+              <span>添加/重新绑定设备</span>
+              <strong>自动 · 扫码 · 手动</strong>
+            </button>
+            <button class="setting-row">
+              <span>设备分享</span>
+              <strong>最多 5 人</strong>
+            </button>
+            <button class="setting-row" data-toast="已查询，当前为最新固件">
+              <span>设备升级</span>
+              <strong>v1.0.8</strong>
+            </button>
+          </section>
+
+          <section class="setting-group">
+            <label class="switch-row">
+              <span>状态指示灯</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="switch-row">
+              <span>AI 看护</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="switch-row">
+              <span>本地录像</span>
+              <input type="checkbox" checked />
+            </label>
+            <button class="setting-row danger" data-open="removeDevice">
+              <span>移除设备</span>
+              <strong>恢复出厂设置</strong>
+            </button>
+          </section>
+        </section>
+
+        <nav class="bottom-nav">
+          <button class="nav-item active" data-nav="watch"><span>看护</span></button>
+          <button class="nav-item" data-nav="alerts"><span>告警</span></button>
+          <button class="nav-item" data-nav="playback"><span>回放</span></button>
+          <button class="nav-item" data-nav="settings"><span>设置</span></button>
+        </nav>
+      </section>
+
+      <aside class="design-notes">
+        <h2>交互原型说明</h2>
+        <p>面向父母、祖辈、保姆等照护人群，优先降低夜间操作成本：实时画面、哭声/温度异常、安抚与对讲放在最短路径。</p>
+        <ul>
+          <li>首页即实时看护，减少进入设备后的二次跳转。</li>
+          <li>告警列表支持按哭声、移动、温度快速过滤。</li>
+          <li>录像页区分 SD 卡与云存储，事件片段优先展示。</li>
+          <li>格式化 SD 卡、移除设备等高风险操作使用二次确认。</li>
+        </ul>
+      </aside>
+    </main>
+
+    <div class="sheet hidden" id="qualityPanel" role="dialog" aria-label="画面设置">
+      <div class="sheet-card">
+        <header>
+          <h2>画面设置</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <div class="segmented">
+          <button class="active">自动</button>
+          <button>1080P</button>
+          <button>2K</button>
+        </div>
+        <label class="switch-row"><span>画面翻转 180°</span><input type="checkbox" /></label>
+        <label class="switch-row"><span>红外夜视自动</span><input type="checkbox" checked /></label>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="ptzPanel" role="dialog" aria-label="云台控制">
+      <div class="sheet-card">
+        <header>
+          <h2>云台控制</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <div class="ptz-pad">
+          <button data-toast="云台向上">↑</button>
+          <button data-toast="云台向左">←</button>
+          <button data-toast="云台校准中">校准</button>
+          <button data-toast="云台向右">→</button>
+          <button data-toast="云台向下">↓</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="alarmPanel" role="dialog" aria-label="看护检测设置">
+      <div class="sheet-card">
+        <header>
+          <h2>看护检测</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <label class="switch-row"><span>移动侦测</span><input type="checkbox" checked /></label>
+        <label class="range-row"><span>移动灵敏度</span><input type="range" min="1" max="5" value="3" /></label>
+        <label class="switch-row"><span>VOX 哭声检测</span><input type="checkbox" checked /></label>
+        <label class="range-row"><span>VOX 灵敏度</span><input type="range" min="1" max="5" value="2" /></label>
+        <label class="switch-row"><span>温度告警</span><input type="checkbox" checked /></label>
+        <div class="temp-inputs">
+          <label>下限 <input value="18°C" /></label>
+          <label>上限 <input value="30°C" /></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="lullabyPanel" role="dialog" aria-label="摇篮曲">
+      <div class="sheet-card">
+        <header>
+          <h2>摇篮曲</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <div class="song-grid">
+          <button class="active">循环</button>
+          <button>曲目 1</button>
+          <button>曲目 2</button>
+          <button>曲目 3</button>
+          <button>曲目 4</button>
+          <button>曲目 5</button>
+        </div>
+        <label class="range-row"><span>音乐音量</span><input type="range" min="0" max="100" value="50" step="10" /></label>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="talkPanel" role="dialog" aria-label="对讲">
+      <div class="sheet-card talk">
+        <header>
+          <h2>视频对讲</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <div class="segmented">
+          <button>单向</button>
+          <button class="active">双向</button>
+        </div>
+        <button class="talk-button" data-toast="正在对讲">按住说话</button>
+        <label class="range-row"><span>设备音量</span><input type="range" min="0" max="100" value="50" step="10" /></label>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="storagePanel" role="dialog" aria-label="存储管理">
+      <div class="sheet-card">
+        <header>
+          <h2>存储管理</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <label class="switch-row"><span>SD 卡录像</span><input type="checkbox" checked /></label>
+        <div class="segmented">
+          <button class="active">连续录像</button>
+          <button>事件录像</button>
+        </div>
+        <label class="switch-row"><span>云存储</span><input type="checkbox" checked /></label>
+        <button class="danger-button" data-open="formatConfirm">格式化 SD 卡</button>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="addDevice" role="dialog" aria-label="添加设备">
+      <div class="sheet-card">
+        <header>
+          <h2>添加 BBM10</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <ol class="setup-steps">
+          <li><strong>接通电源</strong><span>长按按键 3 秒，听到“滴”声</span></li>
+          <li><strong>选择 2.4G Wi-Fi</strong><span>输入家庭 Wi-Fi 密码</span></li>
+          <li><strong>选择连接方式</strong><span>自动扫描 / 扫码 / 手动添加</span></li>
+          <li><strong>完成绑定</strong><span>进入实时看护页</span></li>
+        </ol>
+        <button class="primary-wide" data-toast="已开始扫描附近 BBM10 设备">自动扫描设备</button>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="formatConfirm" role="dialog" aria-label="格式化确认">
+      <div class="sheet-card confirm">
+        <h2>确认格式化 SD 卡？</h2>
+        <p>格式化后本地录像会被清空。请再次确认。</p>
+        <button class="danger-button" data-toast="SD 卡格式化指令已发送">确认格式化</button>
+        <button class="secondary-wide" data-close>取消</button>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="removeDevice" role="dialog" aria-label="移除设备">
+      <div class="sheet-card confirm">
+        <h2>移除并重置设备？</h2>
+        <p>云端将下发恢复出厂设置指令，完成后设备会播放语音提示。</p>
+        <button class="danger-button" data-toast="设备移除指令已发送">确认移除</button>
+        <button class="secondary-wide" data-close>退出</button>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="deviceInfo" role="dialog" aria-label="设备信息">
+      <div class="sheet-card">
+        <header>
+          <h2>设备信息</h2>
+          <button class="icon-button" data-close>×</button>
+        </header>
+        <div class="info-list">
+          <span>设备名称</span><strong>儿童房 BBM10</strong>
+          <span>设备 ID</span><strong>51XKADMUD7</strong>
+          <span>信号强度</span><strong>-48 dBm</strong>
+          <span>IP 地址</span><strong>192.168.1.32</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
